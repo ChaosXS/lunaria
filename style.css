@@ -1,0 +1,126 @@
+* {box-sizing:border-box}
+body {
+  margin:0; min-height:100svh; padding:64px 14px 24px;
+  display:grid; place-items:center; color:#fff6ff;
+  background:#292357; font-family:system-ui,sans-serif;
+}
+canvas {position:fixed; inset:0; width:100%; height:100%; image-rendering:pixelated; z-index:-1}
+main,dialog {
+  background:#252240; border:2px solid #16142f; border-radius:29px;
+  box-shadow:inset 0 2px #68598d,0 6px #14142d,0 22px 50px #130e3866;
+  color:inherit; width:min(366px,100%); padding:18px 20px;
+}
+main {position:relative}
+.gato {position:absolute; width:110px; top:-45px; right:38px}
+.gato span {position:absolute; left:19px; top:-17px; font:bold 16px monospace; color:white; transform:rotate(-16deg)}
+header {display:flex; justify-content:space-between; align-items:center; margin-bottom:15px}
+h1,h2 {font: bold 24px Georgia,serif; margin:0; letter-spacing:1px}
+h1 span {color:#ffcbe4; display:inline-block; transform:rotate(-25deg)}
+button {color:inherit; font:500 23px system-ui; border:none; border-radius:15px; cursor:pointer; touch-action:manipulation; background:#433e65; transition:filter .12s,transform .1s}
+header button {width:37px; height:37px; display:grid; place-items:center; border-radius:50%; color:#e3d4ff}
+section {
+  padding:13px 15px; text-align:right; border-radius:16px; margin-bottom:19px;
+  background:linear-gradient(120deg,#17162f,#211d39); box-shadow:inset 0 3px 5px #100f25,0 1px #584e74;
+}
+#conta {height:26px; color:#c5addf; font-size:15px}
+output {display:block; font-size:44px; line-height:55px; height:55px; font-variant-numeric:tabular-nums}
+output,#conta {white-space:nowrap; overflow:auto; scrollbar-width:none}
+#teclas {display:grid; grid-template-columns:repeat(4,1fr); gap:12px 10px}
+#teclas button {height:clamp(44px,7.4svh,62px); box-shadow:inset 0 1px #ffffff24,0 4px #17162d}
+#teclas button:nth-child(-n+3) {background:#565080; font-size:19px}
+#teclas button:first-child {color:#ffd1e8}
+#teclas button:nth-child(4n) {background:#c5adff; color:#30244c; font-size:26px}
+#teclas button:last-child {background:#ffb5d4}
+button:hover {filter:brightness(1.15)}
+button:active {transform:translateY(3px)}
+button:focus-visible {outline:3px solid #fff}
+footer {text-align:center; font: bold 10px monospace; letter-spacing:2px; color:#b4a6d4; margin-top:21px}
+dialog {width:min(350px,92vw)}
+dialog::backdrop {background:#12112dbb}
+#lista {max-height:50svh; overflow:auto}
+#lista button,#limpar {display:block; width:100%; margin:9px 0; padding:14px; text-align:right; font-size:16px; overflow-wrap:anywhere}
+#limpar {background:transparent; text-align:center; color:#ffc3dc; margin-bottom:0}
+#limpar[hidden] {display:none}
+
+/* A gatinha respira, acorda com carinho e volta a dormir. */
+.gato {padding:0;background:none;border-radius:0;line-height:0}
+.gato svg {transform-origin:bottom;animation:respirar 2.8s ease-in-out infinite}
+.gato span {animation:sono 2.8s infinite}
+.olhos,.acordada span {display:none}
+.acordada .olhos {display:block}
+.acordada svg {animation:pulo .48s ease-out}
+#movimento {margin-left:auto;margin-right:9px;font-size:16px}
+@keyframes respirar {50% {transform:scaleY(.91)}}
+@keyframes sono {
+  0%,100% {opacity:0}
+  20%,65% {opacity:1}
+  95% {transform:translate(10px,-14px) rotate(8deg)}
+}
+@keyframes pulo {40% {transform:translateY(-12px) rotate(-5deg)}}
+@keyframes toque {40% {transform:translateY(3px) scale(.94);filter:brightness(1.4)}}
+@keyframes brilho {35% {box-shadow:0 0 22px #dcadff99,inset 0 0 0 2px #ffcee5}}
+.pressionada {animation:toque .22s}
+.concluida {animation:brilho .65s}
+.pausada * {animation:none!important;transition:none!important}
+.pausada .gato span {top:-12px}
+body {grid-template-columns:minmax(0,1fr);padding-top:80px}
+main {min-width:0}
+#teclas {grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:420px) {
+  main {padding:14px}
+  #teclas {gap:11px 8px}
+  .gato {right:20px}
+}
+
+/* Controles da paisagem */
+body {padding-top:120px}
+nav {position:absolute;top:17px;left:0;width:100%;display:flex;gap:9px;justify-content:center;z-index:5}
+nav button,#missao,#dica {
+  background:#211d42ed;border:1px solid #ffffff40;border-radius:24px;
+  box-shadow:0 4px 12px #15102c40;padding:11px 16px;font:bold 14px system-ui;
+  color:#fff4ff;text-align:center
+}
+#modo {background:#ffcae2;color:#302047}
+canvas {transition:filter .7s}
+body:before {content:"";position:fixed;inset:0;cursor:crosshair}
+body.explorar {overflow:hidden;padding:0}
+aside {position:fixed;inset:0;pointer-events:none}
+aside button {pointer-events:auto}
+#missao,#dica {position:absolute;left:50%;transform:translateX(-50%);width:max-content;max-width:93vw}
+#missao {top:70px;font-weight:500;padding:7px 14px}
+#dica {bottom:12px;font-size:13px;font-weight:500}
+#mapa {position:absolute;top:50%;left:50%;width:min(92vw,54svh,530px);aspect-ratio:1;transform:translate(-50%,-50%)}
+#mapa svg {width:100%;overflow:visible}
+#mapa path {fill:none;stroke:#fff6c6;stroke-width:.65;stroke-dasharray:1.3 1;filter:drop-shadow(0 0 2px #fffab3)}
+.estrela {position:absolute;display:grid;place-items:center;width:46px;height:46px;padding:0;margin:-23px;
+  background:none;font-size:33px;color:#fff6b5;text-shadow:0 0 8px #ffbd5b,0 0 18px white;animation:cintilar 2s infinite alternate}
+.estrela:hover {scale:1.2}
+.estrela:disabled {color:#fff;opacity:1;animation:none;text-shadow:0 0 8px #fff;cursor:default}
+@keyframes cintilar {to {scale:.8;color:#ffd6eb}}
+#proxima {background:#ffe4a4;color:#35233d;padding:6px 12px;margin-left:7px;font:bold 13px system-ui}
+#amiga {position:absolute;top:77%;left:50%;width:88px;margin:-36px 0 0 -44px;background:none;padding:0;transition:left .85s ease;line-height:0}
+#amiga svg {width:100%;filter:drop-shadow(0 4px 1px #33204766)}
+#amiga.andando svg {animation:passos .21s infinite alternate}
+@keyframes passos {to {transform:translateY(-7px) rotate(4deg)}}
+.efeito {position:fixed;pointer-events:none;z-index:4}
+.cometa {width:5px;height:5px;background:white;box-shadow:0 0 9px #ffdda2}
+.cometa:after {content:"";position:absolute;width:68px;height:3px;transform-origin:left;transform:rotate(-32deg);background:linear-gradient(90deg,#fff6d4,transparent)}
+@media(max-height:530px) {
+  #mapa {width:min(55vw,65svh);top:55%}
+  .estrela {width:34px;height:34px;margin:-17px;font-size:24px}
+  nav {top:4px;justify-content:flex-start;padding-left:5px}
+  nav button {padding:8px}
+  #missao {top:46px;font-size:12px}
+  #dica {display:none}
+  #amiga {top:92%;width:60px;margin-left:-30px}
+}
+@media(min-height:531px) {
+  #amiga {top:84%}
+  #mapa {top:49%;width:min(92vw,51svh,530px)}
+}
+@media(max-height:530px) {
+  #mapa {top:58%;width:min(56vw,59svh)}
+  #amiga {top:100%}
+  #missao {top:41px;padding:3px 8px}
+  #proxima {padding:3px 8px}
+}
